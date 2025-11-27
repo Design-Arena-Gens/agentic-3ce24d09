@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="2D???????? ???? ??????????????????Heavy Metal Ver??SVG" />
+  <title>Pelican Hell Rider - Heavy Metal SVG</title>
+  <style>
+    :root{
+      --bg0:#0a0b10; --bg1:#0e1018; --bg2:#11131e; --grid:#191d2a;
+      --ink:#d7e0ff; --ink2:#a8b3d6; --ink3:#6e7aa3; --accent:#8ef5ff; --flame:#ffa53a; --flame2:#ff3a6a;
+      --metal1:#aab2c8; --metal2:#8792ad; --metal3:#5d688a; --shadow:#242a3a; --wire1:#00ffd6; --wire2:#ff66d1;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; color:var(--ink); background:
+        radial-gradient(1200px 800px at 10% 10%, #1b2030 0%, transparent 55%),
+        radial-gradient(1000px 700px at 90% 90%, #111522 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg0));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .wrap{ display:grid; place-items:center; min-height:100%; padding:24px; }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.005));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px; padding:14px 14px 10px; box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+    .title{ font-weight:700; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:#c9d6ff; margin:0 0 10px 6px; opacity:.9 }
+    svg{ display:block; width:920px; max-width:90vw; height:auto; }
+    .small-note{ color:#9aa7c9; font-size:12px; margin:8px 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <p class="title">Pelican Hell Rider ? Heavy Metal Ver (Right-facing, Hi-Density)</p>
+      <!--
+        Design policy:
+        - No flat area ? 10x10 px without micro detailing
+        - Hundreds of distinct functional modules layered with depth
+        - Multi-layer frame/drive/armor/external weaponry interlaced; inner parts visible
+        - Functional aesthetics overload: cooling, sensors, power train, belts, wiring, frame
+      -->
+      <svg viewBox="0 0 960 520" aria-labelledby="ttl" role="img">
+        <title id="ttl">2D???? ???? ??????????????????Heavy Metal Ver? ???</title>
+        <defs>
+          <!-- Micro hatch patterns to eliminate flat planes -->
+          <pattern id="xhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+            <path d="M0 0 L0 6" stroke="#2b3046" stroke-width="1"/>
+          </pattern>
+          <pattern id="xhatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+            <path d="M0 0 L0 6" stroke="#303753" stroke-width="1"/>
+          </pattern>
+          <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.6" fill="#2a2f45"/>
+            <circle cx="4" cy="3" r="0.5" fill="#262a3e"/>
+          </pattern>
+
+          <!-- Brushed metal gradient -->
+          <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#bcc6dc"/>
+            <stop offset="0.3" stop-color="#8e98b6"/>
+            <stop offset="0.5" stop-color="#c9d2e8"/>
+            <stop offset="0.7" stop-color="#7c86a6"/>
+            <stop offset="1" stop-color="#e4ebff"/>
+          </linearGradient>
+          <linearGradient id="shadowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d111b"/>
+            <stop offset="1" stop-color="#1b2232"/>
+          </linearGradient>
+          <linearGradient id="flameGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffdf2e"/>
+            <stop offset="0.25" stop-color="#ffa53a"/>
+            <stop offset="0.6" stop-color="#ff3a6a"/>
+            <stop offset="1" stop-color="#6a1fff"/>
+          </linearGradient>
+          <radialGradient id="neon" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#b7fff6"/>
+            <stop offset="1" stop-color="#00ffd6" stop-opacity="0.2"/>
+          </radialGradient>
+
+          <!-- Subtle noise to avoid flat appearance -->
+          <filter id="noiseLite" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="32" result="n"/>
+            <feColorMatrix in="n" type="saturate" values="0"/>
+            <feComponentTransfer>
+              <feFuncA type="table" tableValues="0 0 0.05 0"/>
+            </feComponentTransfer>
+            <feBlend in2="SourceGraphic" mode="overlay"/>
+          </filter>
+
+          <!-- Glow for plasma/LED wires -->
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <!-- Drop shadow for depth separation -->
+          <filter id="shadowDrop" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.45"/>
+          </filter>
+
+          <!-- Symbols: micro modules (bolts, vents, sensors, gears) -->
+          <g id="bolt">
+            <circle cx="0" cy="0" r="2.2" fill="url(#shadowGrad)" stroke="#9aa7c9" stroke-width="0.6"/>
+            <path d="M-1.2 0 L1.2 0 M0 -1.2 L0 1.2" stroke="#c7d2f5" stroke-width="0.6"/>
+          </g>
+          <g id="vent">
+            <rect x="-5" y="-3.5" width="10" height="7" rx="1" fill="url(#xhatch)" stroke="#5a6486" stroke-width="0.7"/>
+            <path d="M-4 -2.2 H4 M-4 0 H4 M-4 2.2 H4" stroke="#9aa7c9" stroke-width="0.8"/>
+          </g>
+          <g id="sensor">
+            <circle cx="0" cy="0" r="3.4" fill="#0c1220" stroke="#8ef5ff" stroke-width="0.8"/>
+            <circle cx="0.6" cy="-0.4" r="1.4" fill="url(#neon)"/>
+          </g>
+          <g id="microgear">
+            <circle cx="0" cy="0" r="4.2" fill="url(#metalGrad)" stroke="#3d4561" stroke-width="0.9"/>
+            <g fill="#5d688a">
+              <rect x="-0.6" y="-5.2" width="1.2" height="1.8"/>
+              <rect x="-0.6" y="3.4" width="1.2" height="1.8"/>
+              <rect x="3.4" y="-0.6" width="1.8" height="1.2"/>
+              <rect x="-5.2" y="-0.6" width="1.8" height="1.2"/>
+            </g>
+            <circle cx="0" cy="0" r="1.2" fill="#1b2133" stroke="#aab2c8" stroke-width="0.8"/>
+          </g>
+          <g id="wireClamp">
+            <rect x="-3.6" y="-2.2" width="7.2" height="4.4" rx="1.2" fill="#1a2030" stroke="#64709a" stroke-width="0.8"/>
+            <path d="M-2.8 0 H2.8" stroke="#00ffd6" stroke-width="1.2"/>
+          </g>
+
+          <!-- Feather plate module for mechanical plumage -->
+          <g id="feather">
+            <path d="M0 0 C20 -12, 56 -16, 88 -8 C64 2, 30 10, 0 6 Z" fill="url(#metalGrad)" stroke="#4c5676" stroke-width="1.1"/>
+            <path d="M6 5 C30 -6, 52 -8, 78 -4" stroke="#aab2c8" stroke-width="0.9"/>
+            <path d="M12 6 C28 0, 44 -1, 64 -0.5" stroke="#6e7aa3" stroke-width="0.7"/>
+            <use href="#bolt" transform="translate(6,5) scale(0.8)"/>
+            <use href="#bolt" transform="translate(22,2) scale(0.7)"/>
+          </g>
+
+          <!-- Tread block for tire -->
+          <g id="tread">
+            <path d="M0 0 l14 -4 l10 4 l-14 4 Z" fill="#1b2132" stroke="#546086" stroke-width="0.8"/>
+            <path d="M3 -1.2 l8 -2.4 M2.8 1 l8 -2" stroke="#2d3653" stroke-width="0.8"/>
+          </g>
+        </defs>
+
+        <!-- Background micro grid to break flatness -->
+        <g opacity="0.5">
+          <rect x="0" y="0" width="960" height="520" fill="url(#dots)"/>
+          <rect x="0" y="0" width="960" height="520" fill="url(#xhatch)" opacity="0.06"/>
+          <rect x="0" y="0" width="960" height="520" fill="url(#xhatch2)" opacity="0.05"/>
+        </g>
+
+        <!-- Ground speed streaks -->
+        <g stroke="#2d3754" stroke-width="1.2" opacity="0.5">
+          <path d="M40 420 H360"/>
+          <path d="M420 430 H860"/>
+          <path d="M70 458 H510"/>
+          <path d="M520 460 H900"/>
+          <path d="M120 490 H560"/>
+        </g>
+
+        <!-- BIKE: layered modules -->
+        <g id="bike" transform="translate(100,240)">
+          <!-- Rear wheel group -->
+          <g id="rearWheel" transform="translate(210,150)">
+            <circle r="84" fill="#0f1524"/>
+            <circle r="84" fill="url(#xhatch)" opacity="0.18"/>
+            <circle r="84" fill="url(#xhatch2)" opacity="0.14"/>
+            <circle r="92" fill="none" stroke="#2d3450" stroke-width="10"/>
+            <!-- Tire treads -->
+            <g transform="rotate(8)">
+              <use href="#tread" transform="rotate(0) translate(80,0)"/>
+              <use href="#tread" transform="rotate(18) translate(80,0)"/>
+              <use href="#tread" transform="rotate(36) translate(80,0)"/>
+              <use href="#tread" transform="rotate(54) translate(80,0)"/>
+              <use href="#tread" transform="rotate(72) translate(80,0)"/>
+              <use href="#tread" transform="rotate(90) translate(80,0)"/>
+              <use href="#tread" transform="rotate(108) translate(80,0)"/>
+              <use href="#tread" transform="rotate(126) translate(80,0)"/>
+              <use href="#tread" transform="rotate(144) translate(80,0)"/>
+              <use href="#tread" transform="rotate(162) translate(80,0)"/>
+              <use href="#tread" transform="rotate(180) translate(80,0)"/>
+              <use href="#tread" transform="rotate(198) translate(80,0)"/>
+              <use href="#tread" transform="rotate(216) translate(80,0)"/>
+              <use href="#tread" transform="rotate(234) translate(80,0)"/>
+              <use href="#tread" transform="rotate(252) translate(80,0)"/>
+              <use href="#tread" transform="rotate(270) translate(80,0)"/>
+              <use href="#tread" transform="rotate(288) translate(80,0)"/>
+              <use href="#tread" transform="rotate(306) translate(80,0)"/>
+              <use href="#tread" transform="rotate(324) translate(80,0)"/>
+              <use href="#tread" transform="rotate(342) translate(80,0)"/>
+            </g>
+            <!-- Rims -->
+            <circle r="66" fill="url(#metalGrad)" filter="url(#noiseLite)"/>
+            <circle r="54" fill="#101626" stroke="#a8b3d6" stroke-width="1.6"/>
+            <!-- Spokes -->
+            <g stroke="#7f8caf" stroke-width="2">
+              <path d="M0 0 L0 -54"/>
+              <path d="M0 0 L51 -19"/>
+              <path d="M0 0 L45 33"/>
+              <path d="M0 0 L-40 36"/>
+              <path d="M0 0 L-52 -18"/>
+            </g>
+            <!-- Axle hub -->
+            <circle r="10" fill="#0f1524" stroke="#cbd6ff" stroke-width="1.6"/>
+            <use href="#bolt" transform="translate(0,-18)"/>
+            <use href="#bolt" transform="translate(16,8)"/>
+            <use href="#bolt" transform="translate(-16,8)"/>
+          </g>
+
+          <!-- Front wheel group (right side, perspective smaller) -->
+          <g id="frontWheel" transform="translate(590,120) scale(0.9)">
+            <circle r="76" fill="#0f1524"/>
+            <circle r="84" fill="none" stroke="#2d3450" stroke-width="9"/>
+            <g>
+              <use href="#tread" transform="rotate(0) translate(70,0)"/>
+              <use href="#tread" transform="rotate(24) translate(70,0)"/>
+              <use href="#tread" transform="rotate(48) translate(70,0)"/>
+              <use href="#tread" transform="rotate(72) translate(70,0)"/>
+              <use href="#tread" transform="rotate(96) translate(70,0)"/>
+              <use href="#tread" transform="rotate(120) translate(70,0)"/>
+              <use href="#tread" transform="rotate(144) translate(70,0)"/>
+              <use href="#tread" transform="rotate(168) translate(70,0)"/>
+              <use href="#tread" transform="rotate(192) translate(70,0)"/>
+              <use href="#tread" transform="rotate(216) translate(70,0)"/>
+              <use href="#tread" transform="rotate(240) translate(70,0)"/>
+              <use href="#tread" transform="rotate(264) translate(70,0)"/>
+              <use href="#tread" transform="rotate(288) translate(70,0)"/>
+              <use href="#tread" transform="rotate(312) translate(70,0)"/>
+              <use href="#tread" transform="rotate(336) translate(70,0)"/>
+            </g>
+            <circle r="56" fill="url(#metalGrad)" filter="url(#noiseLite)"/>
+            <circle r="46" fill="#101626" stroke="#a8b3d6" stroke-width="1.6"/>
+            <g stroke="#7f8caf" stroke-width="2">
+              <path d="M0 0 L0 -46"/>
+              <path d="M0 0 L40 -26"/>
+              <path d="M0 0 L37 29"/>
+              <path d="M0 0 L-39 25"/>
+              <path d="M0 0 L-35 -29"/>
+            </g>
+            <circle r="9" fill="#0f1524" stroke="#cbd6ff" stroke-width="1.6"/>
+          </g>
+
+          <!-- Frame and swingarm -->
+          <g id="frame" stroke-linecap="round" filter="url(#shadowDrop)">
+            <path d="M220 40 C280 18, 380 6, 520 12 C566 16, 602 24, 640 44" fill="none" stroke="url(#metalGrad)" stroke-width="12"/>
+            <path d="M230 68 C300 52, 380 40, 520 52 C560 56, 610 70, 650 96" fill="none" stroke="#4d5777" stroke-width="9"/>
+            <path d="M190 160 C260 110, 350 92, 470 100 C520 104, 560 118, 610 140" fill="none" stroke="#7b86a8" stroke-width="8"/>
+            <!-- micro clamps and sensors along the frame -->
+            <use href="#wireClamp" transform="translate(300,32)"/>
+            <use href="#wireClamp" transform="translate(360,28) scale(1.1)"/>
+            <use href="#sensor" transform="translate(420,22)"/>
+            <use href="#sensor" transform="translate(580,30) scale(0.9)"/>
+            <use href="#bolt" transform="translate(540,54)"/>
+            <use href="#bolt" transform="translate(600,66)"/>
+            <use href="#bolt" transform="translate(660,94)"/>
+          </g>
+
+          <!-- Engine block: multi-layer density -->
+          <g id="engine" transform="translate(330,56)">
+            <rect x="-40" y="20" width="180" height="110" rx="10" fill="url(#metalGrad)" stroke="#3b4462" stroke-width="2" filter="url(#noiseLite)"/>
+            <rect x="-36" y="24" width="172" height="102" rx="8" fill="url(#xhatch)" opacity="0.22"/>
+            <rect x="-36" y="24" width="172" height="102" rx="8" fill="url(#xhatch2)" opacity="0.20"/>
+            <!-- Cooling fins -->
+            <g stroke="#9aa7c9" stroke-width="2">
+              <path d="M-28 38 H124"/>
+              <path d="M-28 52 H124"/>
+              <path d="M-28 66 H124"/>
+              <path d="M-28 80 H124"/>
+              <path d="M-28 94 H124"/>
+              <path d="M-28 108 H124"/>
+            </g>
+            <!-- Pistons and rods -->
+            <g>
+              <rect x="-10" y="34" width="26" height="76" rx="6" fill="#2a3148" stroke="#7481a6" stroke-width="1.8"/>
+              <circle cx="3" cy="106" r="6" fill="#1a2032" stroke="#a8b3d6" stroke-width="1.6"/>
+              <rect x="38" y="34" width="26" height="76" rx="6" fill="#2a3148" stroke="#7481a6" stroke-width="1.8"/>
+              <circle cx="51" cy="106" r="6" fill="#1a2032" stroke="#a8b3d6" stroke-width="1.6"/>
+              <rect x="86" y="34" width="26" height="76" rx="6" fill="#2a3148" stroke="#7481a6" stroke-width="1.8"/>
+              <circle cx="99" cy="106" r="6" fill="#1a2032" stroke="#a8b3d6" stroke-width="1.6"/>
+            </g>
+            <!-- Sensors/vents/bolts saturation -->
+            <g>
+              <use href="#vent" transform="translate(-18,20)"/>
+              <use href="#vent" transform="translate(126,20)"/>
+              <use href="#vent" transform="translate(126,114)"/>
+              <use href="#bolt" transform="translate(-28,30)"/>
+              <use href="#bolt" transform="translate(134,30)"/>
+              <use href="#bolt" transform="translate(-28,118)"/>
+              <use href="#bolt" transform="translate(134,118)"/>
+              <use href="#sensor" transform="translate(54,16)"/>
+              <use href="#microgear" transform="translate(54,128)"/>
+            </g>
+            <!-- Wiring bundles -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M-36 48 C-80 20, -60 0, -18 4" stroke="var(--wire1)" stroke-width="2.2" filter="url(#glow)"/>
+              <path d="M138 88 C174 86, 196 94, 208 118" stroke="var(--wire2)" stroke-width="2.2" filter="url(#glow)"/>
+              <path d="M-36 106 C-60 120, -54 138, -22 132" stroke="#8ef5ff" stroke-width="1.8" filter="url(#glow)"/>
+            </g>
+          </g>
+
+          <!-- Exhaust + flame -->
+          <g id="exhaust" transform="translate(500,138)">
+            <path d="M0 0 C40 -16, 78 -22, 120 -12 C140 -8, 158 -2, 178 8" fill="none" stroke="#7b86a8" stroke-width="8"/>
+            <path d="M10 8 C46 -8, 84 -12, 124 -6 C142 -4, 158 2, 176 12" fill="none" stroke="#aab2c8" stroke-width="4"/>
+            <!-- Flame layers -->
+            <g filter="url(#glow)">
+              <path d="M176 12 C212 6, 252 10, 292 22 C330 34, 368 44, 404 30 C370 40, 338 34, 304 24 C268 12, 230 4, 176 12 Z" fill="url(#flameGrad)" opacity="0.85"/>
+              <path d="M192 10 C230 8, 268 16, 304 28 C340 40, 374 40, 406 30" stroke="#ffd04d" stroke-width="3" opacity="0.8"/>
+              <path d="M188 16 C226 14, 260 20, 296 30 C332 40, 370 42, 402 34" stroke="#ff5a8c" stroke-width="2.2" opacity="0.7"/>
+            </g>
+          </g>
+
+          <!-- Fuel tank / fairing (layered armor, visible inner) -->
+          <g id="tank" transform="translate(420,14)">
+            <path d="M0 50 C40 6, 118 -4, 186 10 C212 16, 240 30, 258 50 C246 62, 226 72, 186 84 C128 100, 66 100, 14 88 C4 80, -2 62, 0 50 Z" fill="url(#metalGrad)" stroke="#4b5574" stroke-width="2.4" filter="url(#noiseLite)"/>
+            <path d="M12 64 C40 44, 98 34, 160 40 C208 44, 234 52, 248 62" stroke="#9aa7c9" stroke-width="2"/>
+            <path d="M8 74 C60 60, 124 56, 188 66 C220 70, 240 74, 252 78" stroke="#6e7aa3" stroke-width="1.6"/>
+            <!-- Inner ribs glimpsed -->
+            <g stroke="#2e3754" stroke-width="2">
+              <path d="M18 54 L22 86"/>
+              <path d="M34 48 L38 90"/>
+              <path d="M50 44 L54 92"/>
+              <path d="M66 42 L70 94"/>
+              <path d="M82 40 L86 96"/>
+              <path d="M98 38 L102 98"/>
+              <path d="M114 36 L118 98"/>
+              <path d="M130 36 L134 98"/>
+              <path d="M146 36 L150 98"/>
+              <path d="M162 38 L166 98"/>
+              <path d="M178 40 L182 96"/>
+              <path d="M194 44 L198 92"/>
+              <path d="M210 48 L214 90"/>
+              <path d="M226 54 L230 86"/>
+            </g>
+            <!-- Surface detailing to avoid flats -->
+            <g>
+              <use href="#bolt" transform="translate(26,58)"/>
+              <use href="#bolt" transform="translate(78,50)"/>
+              <use href="#bolt" transform="translate(132,46)"/>
+              <use href="#bolt" transform="translate(186,50)"/>
+              <use href="#bolt" transform="translate(226,64)"/>
+              <use href="#sensor" transform="translate(156,26) scale(0.9)"/>
+              <use href="#vent" transform="translate(118,74)"/>
+            </g>
+          </g>
+
+          <!-- Handlebars, fork, front assembly -->
+          <g id="front" transform="translate(612,18)">
+            <path d="M0 0 C12 6, 26 12, 42 16" stroke="#aab2c8" stroke-width="6" fill="none"/>
+            <path d="M14 -4 C36 2, 58 8, 84 12" stroke="#7b86a8" stroke-width="4" fill="none"/>
+            <g>
+              <rect x="80" y="12" width="22" height="90" rx="6" fill="#2a3148" stroke="#7481a6" stroke-width="2"/>
+              <rect x="82" y="16" width="18" height="82" rx="5" fill="url(#xhatch)" opacity="0.25"/>
+              <use href="#bolt" transform="translate(91,24)"/>
+              <use href="#bolt" transform="translate(91,46)"/>
+              <use href="#bolt" transform="translate(91,68)"/>
+            </g>
+            <g>
+              <rect x="-12" y="-8" width="36" height="16" rx="8" fill="#1e2436" stroke="#6d799f" stroke-width="1.8"/>
+              <use href="#sensor" transform="translate(4,0)"/>
+              <use href="#wireClamp" transform="translate(-8,0) scale(0.9)"/>
+            </g>
+          </g>
+
+          <!-- Chain and sprocket -->
+          <g id="chain" transform="translate(272,150)">
+            <circle r="24" fill="#1a2030" stroke="#7b86a8" stroke-width="2"/>
+            <g>
+              <use href="#microgear" transform="translate(0,0)"/>
+              <use href="#microgear" transform="translate(120,-14) scale(0.9)"/>
+            </g>
+            <g stroke="#9aa7c9" stroke-width="2" fill="none">
+              <path d="M20 -2 C60 -20, 108 -20, 128 -10"/>
+              <path d="M18 6 C54 20, 108 14, 126 4"/>
+            </g>
+            <!-- chain links -->
+            <g fill="#2a3148" stroke="#8a95b8" stroke-width="1.2">
+              <rect x="28" y="-10" width="18" height="8" rx="3"/>
+              <rect x="50" y="-14" width="18" height="8" rx="3"/>
+              <rect x="72" y="-16" width="18" height="8" rx="3"/>
+              <rect x="94" y="-16" width="18" height="8" rx="3"/>
+              <rect x="28" y="8" width="18" height="8" rx="3"/>
+              <rect x="50" y="12" width="18" height="8" rx="3"/>
+              <rect x="72" y="14" width="18" height="8" rx="3"/>
+              <rect x="94" y="14" width="18" height="8" rx="3"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- RIDER: Pelican Hell Rider (right-facing), heavy-metal mechanical plumage -->
+        <g id="rider" transform="translate(360,76)">
+          <!-- Torso armored plates -->
+          <g>
+            <path d="M0 40 C30 10, 64 -2, 96 2 C132 8, 168 24, 194 48 C168 60, 132 72, 90 72 C42 72, 14 62, 0 40 Z" fill="url(#metalGrad)" stroke="#4b5574" stroke-width="2.4" filter="url(#noiseLite)"/>
+            <g stroke="#2e3754" stroke-width="2">
+              <path d="M6 42 L12 66"/>
+              <path d="M18 36 L24 70"/>
+              <path d="M30 30 L36 72"/>
+              <path d="M44 26 L50 74"/>
+              <path d="M60 22 L66 76"/>
+              <path d="M78 20 L84 76"/>
+              <path d="M98 20 L104 76"/>
+              <path d="M118 22 L124 74"/>
+              <path d="M138 26 L144 72"/>
+              <path d="M158 32 L164 68"/>
+              <path d="M176 40 L182 60"/>
+            </g>
+            <use href="#vent" transform="translate(42,58)"/>
+            <use href="#sensor" transform="translate(110,24)"/>
+            <use href="#bolt" transform="translate(18,50)"/>
+            <use href="#bolt" transform="translate(92,50)"/>
+            <use href="#bolt" transform="translate(158,50)"/>
+          </g>
+
+          <!-- Pelican head with helm and visor -->
+          <g id="head" transform="translate(184,-10)">
+            <!-- Crowned helm -->
+            <path d="M0 0 C22 -12, 46 -14, 68 -8 C84 -4, 98 6, 110 22 C96 30, 78 34, 56 32 C30 30, 6 20, 0 0 Z" fill="#1a2032" stroke="#8ea0c8" stroke-width="2"/>
+            <g>
+              <path d="M6 -4 L16 -18 L24 -6" fill="none" stroke="#aab2c8" stroke-width="2"/>
+              <path d="M30 -2 L40 -18 L48 -4" fill="none" stroke="#aab2c8" stroke-width="2"/>
+              <path d="M54 0 L64 -16 L74 -2" fill="none" stroke="#aab2c8" stroke-width="2"/>
+              <path d="M78 4 L88 -12 L98 6" fill="none" stroke="#aab2c8" stroke-width="2"/>
+            </g>
+            <!-- Visor -->
+            <rect x="12" y="8" width="66" height="18" rx="6" fill="#0e1424" stroke="#8ef5ff" stroke-width="2"/>
+            <rect x="12" y="8" width="66" height="18" rx="6" fill="url(#neon)" opacity="0.5" filter="url(#glow)"/>
+            <!-- Beak (mechanized) -->
+            <path d="M62 26 C96 22, 128 32, 156 48 C124 48, 92 44, 62 26 Z" fill="#2a3148" stroke="#7f8caf" stroke-width="2"/>
+            <path d="M64 30 C96 30, 126 40, 156 50 C122 52, 90 44, 64 30 Z" fill="#1b2133" stroke="#6e7aa3" stroke-width="1.6"/>
+            <use href="#bolt" transform="translate(58,24)"/>
+            <use href="#bolt" transform="translate(80,28)"/>
+            <use href="#sensor" transform="translate(38,18) scale(0.8)"/>
+          </g>
+
+          <!-- Mechanical feathers (stacked) -->
+          <g id="plumage" transform="translate(110,30) rotate(-8)">
+            <use href="#feather" transform="translate(-60,8)"/>
+            <use href="#feather" transform="translate(-48,2) scale(0.94)"/>
+            <use href="#feather" transform="translate(-36,-2) scale(0.88)"/>
+            <use href="#feather" transform="translate(-24,-6) scale(0.82)"/>
+            <use href="#feather" transform="translate(-12,-10) scale(0.76)"/>
+          </g>
+
+          <!-- Arms and grip -->
+          <g id="arms" transform="translate(210,52)">
+            <path d="M0 0 C18 2, 36 8, 54 20" fill="none" stroke="#aab2c8" stroke-width="6"/>
+            <path d="M54 20 C64 26, 78 28, 98 24" fill="none" stroke="#7b86a8" stroke-width="4"/>
+            <use href="#bolt" transform="translate(14,2)"/>
+            <use href="#bolt" transform="translate(32,10)"/>
+            <use href="#sensor" transform="translate(46,12) scale(0.9)"/>
+          </g>
+
+          <!-- Tail plume like exhaust vanes -->
+          <g id="tail" transform="translate(10,46) rotate(6)">
+            <path d="M0 0 C-26 -8, -48 -6, -72 2 C-88 8, -108 20, -122 34 C-98 28, -78 22, -58 16 C-34 10, -14 6, 0 0 Z" fill="#262d44" stroke="#6e7aa3" stroke-width="2"/>
+            <g>
+              <use href="#bolt" transform="translate(-32,10)"/>
+              <use href="#bolt" transform="translate(-64,18)"/>
+              <use href="#vent" transform="translate(-84,22)"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- External weaponry/aux systems (overload of functional detail) -->
+        <g id="externals" transform="translate(540,210)">
+          <g>
+            <rect x="0" y="0" width="120" height="36" rx="8" fill="#1b2032" stroke="#7481a6" stroke-width="2"/>
+            <rect x="4" y="4" width="112" height="28" rx="6" fill="url(#xhatch)" opacity="0.25"/>
+            <g>
+              <use href="#sensor" transform="translate(18,18)"/>
+              <use href="#vent" transform="translate(48,18)"/>
+              <use href="#bolt" transform="translate(98,8)"/>
+            </g>
+          </g>
+          <g transform="translate(144,-6)">
+            <rect x="0" y="0" width="90" height="26" rx="6" fill="#1a2030" stroke="#6d799f" stroke-width="1.8"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M8 8 C28 8, 54 6, 78 4" stroke="#00ffd6" stroke-width="2" filter="url(#glow)"/>
+              <path d="M8 16 C30 16, 56 14, 78 10" stroke="#ff66d1" stroke-width="2" filter="url(#glow)"/>
+            </g>
+            <use href="#bolt" transform="translate(8,4)"/>
+            <use href="#bolt" transform="translate(80,4)"/>
+          </g>
+        </g>
+
+        <!-- Foreground sparks -->
+        <g opacity="0.7">
+          <circle cx="720" cy="140" r="1.6" fill="#ffd04d"/>
+          <circle cx="740" cy="150" r="1.2" fill="#ffa53a"/>
+          <circle cx="760" cy="146" r="1.4" fill="#ff5a8c"/>
+          <circle cx="780" cy="152" r="1.2" fill="#ffd04d"/>
+        </g>
+      </svg>
+      <p class="small-note">???????????????????????????????????????????????????????????????????????</p>
+    </div>
+  </div>
+</body>
+</html>
